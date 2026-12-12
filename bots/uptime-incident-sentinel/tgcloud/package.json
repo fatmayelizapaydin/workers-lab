@@ -1,0 +1,13 @@
+{
+  "name": "uptime-incident-sentinel-tgcloud",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "tgcloud dev",
+    "deploy": "tgcloud deploy",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@tgcloud/cli": "^0.1.0"
+  }
+}
