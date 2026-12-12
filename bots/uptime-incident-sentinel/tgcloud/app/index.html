@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Uptime & Incident Sentinel (WRK-04)</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  </head>
+  <body>
+    <main id="app">
+      <h1>Uptime &amp; Incident Sentinel</h1>
+      <p>Task: WRK-04 — Uptime, Incident Lifecycle &amp; On-Call Rotation Platform</p>
+      <div id="status">Ready</div>
+    </main>
+    <script>
+      if (window.Telegram && window.Telegram.WebApp) {
+        window.Telegram.WebApp.ready();
+      }
+    </script>
+  </body>
+</html>
