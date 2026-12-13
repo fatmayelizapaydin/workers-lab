@@ -1,3 +1,4 @@
+
 import {
   getCurrentOnCall,
   type IncidentRecord,
@@ -157,6 +158,17 @@ async function updateIncidentStateInDb(
   return true;
 }
 
+async function forgetUserDataInDb(
+  db: D1DatabaseLike,
+  senderId: string
+): Promise<void> {
+  await ensureSchema(db);
+  await db
+    .prepare(`UPDATE incidents SET assigned_to = NULL WHERE assigned_to = ?1`)
+    .bind(senderId)
+    .run();
+}
+
 async function sendTelegramMessage(
   env: Env,
   chatId: number | string,
@@ -178,6 +190,18 @@ export async function handleCommandText(
   const trimmed = text.trim();
   const parts = trimmed.split(/\s+/);
   const cmd = (parts[0] ?? "").toLowerCase();
+
+  if (cmd === "/privacy") {
+    return "Gizlilik bilgisi: Yalnızca olay kayıtları (incidents) ve hedef kontrol durumları (target_checks) tutulur. Kişisel sohbet geçmişi saklanmaz; verilerinizi silmek için /forget komutunu kullanabilirsiniz.";
+  }
+
+  if (cmd === "/forget") {
+    const userKey = String(senderId ?? "");
+    if (env.DB && userKey) {
+      await forgetUserDataInDb(env.DB, userKey);
+    }
+    return "Veri silme talebi işlendi: Size bağlı nöbetçi/atama kayıtları temizlendi.";
+  }
 
   if (cmd === "/incident" || cmd === "/ack" || cmd === "/resolve") {
     if (!isAdmin(senderId, env)) {
@@ -253,7 +277,7 @@ export async function handleCommandText(
     return `uptime-incident-sentinel aktif | İzlenen hedef sayısı: ${targets.length}`;
   }
 
-  return "Bilinmeyen komut. Kullanılabilir komutlar: /status, /incident, /ack, /resolve";
+  return "Bilinmeyen komut. Kullanılabilir komutlar: /status, /privacy, /forget, /incident, /ack, /resolve";
 }
 
 export async function runScheduledChecks(env: Env): Promise<{ checked: number }> {
