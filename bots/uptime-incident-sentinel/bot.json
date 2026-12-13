@@ -1,26 +1,15 @@
 {
+  "id": "WRK-04",
   "slug": "uptime-incident-sentinel",
   "name": "Uptime Incident Sentinel",
+  "course": "BGT207",
   "summary": "Uptime monitoring, incident lifecycle management, and on-call rotation bot for BGT207.",
-  "platforms": ["cloudflare-workers", "tgcloud"],
-  "features": [
-    "scheduled-uptime-checks",
-    "incident-lifecycle",
-    "on-call-rotation",
-    "privacy-and-forget"
-  ],
-  "commands": [
-    "/incident",
-    "/ack",
-    "/resolve",
-    "/privacy",
-    "/forget"
-  ],
+  "platforms": ["workers", "tgcloud"],
+  "features": ["d1", "cron", "schedule"],
+  "commands": ["incident", "ack", "resolve", "privacy", "forget"],
   "author": {
     "name": "Fatma Yeliz Apaydin",
     "github": "fatmayelizapaydin"
   },
-  "storage": {
-    "tables": ["incidents", "target_checks"]
-  }
+  "dataStored": ["incidents", "target_checks"]
 }
