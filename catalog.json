@@ -30,9 +30,30 @@
     },
     {
       "id": "WRK-04",
-      "name": "uptime-incident-sentinel",
+      "slug": "uptime-incident-sentinel",
+      "name": "Uptime Incident Sentinel",
       "course": "BGT207",
-      "author": "fatmayelizapaydin"
+      "author": {
+        "name": "Fatma Yeliz Apaydin",
+        "github": "fatmayelizapaydin"
+      },
+      "summary": "Uptime monitoring, incident lifecycle management, and on-call rotation bot for BGT207.",
+      "platforms": [
+        "workers",
+        "tgcloud"
+      ],
+      "features": [
+        "d1",
+        "cron",
+        "schedule"
+      ],
+      "commands": [
+        "incident",
+        "ack",
+        "resolve",
+        "privacy",
+        "forget"
+      ]
     }
   ],
   "reservations": [
