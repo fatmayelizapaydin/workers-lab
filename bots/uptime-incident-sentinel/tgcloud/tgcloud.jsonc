@@ -2,7 +2,7 @@
   "schedules": {
     "uptime-check": {
       "cron": "*/5 * * * *",
-      "task": "schedule.js"
+      "task": "schedule"
     }
   }
 }
