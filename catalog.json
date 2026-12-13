@@ -1,0 +1,144 @@
+{
+  "bots": [
+    {
+      "id": "WRK-00",
+      "slug": "rce-watch",
+      "name": "RCE Watch",
+      "course": "BGT207",
+      "author": {
+        "name": "Keyvan Arasteh",
+        "github": "keyvanarasteh"
+      },
+      "summary": "CVE and RCE advisory watcher on Cloudflare Workers with KV de-duplication, D1 subscriptions, cron polling, queue alerts, and Mini App endpoint.",
+      "platforms": [
+        "workers",
+        "tgcloud"
+      ],
+      "features": [
+        "kv",
+        "d1",
+        "queues",
+        "cron",
+        "callbacks",
+        "endpoints"
+      ],
+      "commands": [
+        "cves",
+        "subscribe",
+        "unsubscribe"
+      ]
+    },
+    {
+      "id": "WRK-04",
+      "name": "uptime-incident-sentinel",
+      "course": "BGT207",
+      "author": "fatmayelizapaydin"
+    }
+  ],
+  "reservations": [
+    {
+      "id": "WPT-01",
+      "github": "denizpekova",
+      "status": "reserved",
+      "date": "2026-12-12",
+      "course": "MYO062",
+      "slug": "scope-command-center"
+    },
+    {
+      "id": "WPT-03",
+      "github": "apo536098-wq",
+      "status": "reserved",
+      "date": "2026-12-12",
+      "course": "MYO062",
+      "slug": "passive-recon"
+    },
+    {
+      "id": "WPT-04",
+      "github": "GvnTech-cmd",
+      "status": "reserved",
+      "date": "2026-12-12",
+      "course": "MYO062",
+      "slug": "pentester-workbench"
+    },
+    {
+      "id": "WPT-05",
+      "github": "frudotz",
+      "status": "reserved",
+      "date": "2026-12-13",
+      "course": "MYO062",
+      "slug": "pentest-findings-manager"
+    },
+    {
+      "id": "WPT-20",
+      "github": "Winslowe",
+      "status": "reserved",
+      "date": "2026-12-13",
+      "course": "MYO062",
+      "slug": "retest-ledger"
+    },
+    {
+      "id": "WPT-20",
+      "github": "RedRiveRR",
+      "status": "reserved",
+      "date": "2026-12-12",
+      "course": "MYO062",
+      "slug": "scope-sentinel"
+    },
+    {
+      "id": "WRK-03",
+      "github": "apo536098-wq",
+      "status": "reserved",
+      "date": "2026-12-12",
+      "course": "BGT207",
+      "slug": "wrk-03"
+    },
+    {
+      "id": "WRK-04",
+      "github": "fatmayelizapaydin",
+      "status": "reserved",
+      "date": "2026-12-12",
+      "course": "BGT207",
+      "slug": "uptime-incident-sentinel"
+    },
+    {
+      "id": "WRK-10",
+      "github": "ilknurbagci",
+      "status": "reserved",
+      "date": "2026-12-13",
+      "course": "BGT207",
+      "slug": "artifact-integrity-vault"
+    },
+    {
+      "id": "WRK-13",
+      "github": "denizpekova",
+      "status": "reserved",
+      "date": "2026-12-12",
+      "course": "BGT207",
+      "slug": "sentinel-knowledge-assistant"
+    },
+    {
+      "id": "WRK-14",
+      "github": "frudotz",
+      "status": "reserved",
+      "date": "2026-12-13",
+      "course": "BGT207",
+      "slug": "lab-session-manager"
+    },
+    {
+      "id": "WRK-30",
+      "github": "Winslowe",
+      "status": "reserved",
+      "date": "2026-12-13",
+      "course": "BGT207",
+      "slug": "fleet-shield"
+    },
+    {
+      "id": "WRK-30",
+      "github": "RedRiveRR",
+      "status": "reserved",
+      "date": "2026-12-12",
+      "course": "BGT207",
+      "slug": "zt-drift-guard"
+    }
+  ]
+}
