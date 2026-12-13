@@ -1,9 +1,7 @@
 {
-  "static": "public",
-  "schedules": [
-    {
-      "name": "uptime-check",
+  "schedules": {
+    "uptime-check": {
       "cron": "*/5 * * * *"
     }
-  ]
+  }
 }
