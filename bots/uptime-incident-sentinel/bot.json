@@ -3,5 +3,9 @@
   "name": "uptime-incident-sentinel",
   "title": "Uptime, Incident Lifecycle & On-Call Rotation Platform",
   "author": "fatmayelizapaydin",
-  "course": "BGT207"
+  "course": "BGT207",
+  "dataStored": [
+    "incidents",
+    "target_checks"
+  ]
 }
