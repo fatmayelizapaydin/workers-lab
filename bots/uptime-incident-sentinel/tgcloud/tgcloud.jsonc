@@ -1,6 +1,9 @@
 {
-  "name": "uptime-incident-sentinel",
-  "entry": "handlers/command.js",
-  "schedule": "tasks/schedule.js",
-  "schema": "schema.js"
+  "static": "public",
+  "schedules": [
+    {
+      "name": "uptime-check",
+      "cron": "*/5 * * * *"
+    }
+  ]
 }
