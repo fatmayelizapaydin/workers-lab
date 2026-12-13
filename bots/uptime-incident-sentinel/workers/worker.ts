@@ -1,6 +1,5 @@
 import {
   evaluateCheckResult,
-  getCurrentOnCall,
   handleBotCommand,
   rotateOnCall,
   type MonitoredTarget,
@@ -9,14 +8,7 @@ import {
 
 export interface Env {
   BOT_TOKEN?: string;
-  DB?: {
-    prepare: (sql: string) => {
-      bind: (...values: unknown[]) => {
-        run: () => Promise<unknown>;
-        all: <T>() => Promise<{ results?: T[] }>;
-      };
-    };
-  };
+  TELEGRAM_BOT_TOKEN?: string;
 }
 
 const defaultRotation: OnCallRotation = {
@@ -37,38 +29,29 @@ const defaultTargets: MonitoredTarget[] = [
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    const url = new URL(request.url);
-
-    if (url.pathname === '/health') {
-      const currentLead = getCurrentOnCall(defaultRotation);
-      return Response.json({
-        ok: true,
-        runtime: 'cloudflare-workers',
-        bot: 'uptime-incident-sentinel',
-        task: 'WRK-04',
-        onCallLead: currentLead,
-        hasBotToken: Boolean(env.BOT_TOKEN),
-      });
+    if (request.method === 'GET') {
+      return new Response('uptime-incident-sentinel worker active', { status: 200 });
     }
 
-    if (request.method === 'POST') {
-      const payload = (await request.json().catch(() => null)) as
-        | { message?: { text?: string }; text?: string }
-        | null;
-      const incomingText =
-        payload?.message?.text ?? payload?.text ?? '/status';
-      const reply = await handleBotCommand(incomingText);
+    const payload = (await request.json().catch(() => null)) as {
+      message?: { text?: string; chat?: { id?: number | string } };
+      text?: string;
+    } | null;
 
-      return Response.json({
-        ok: true,
-        task: 'WRK-04',
-        reply,
-      });
+    const incomingText = payload?.message?.text ?? payload?.text ?? '/status';
+    const reply = await handleBotCommand(incomingText);
+    const chatId = payload?.message?.chat?.id;
+    const token = env.BOT_TOKEN ?? env.TELEGRAM_BOT_TOKEN;
+
+    if (token && chatId !== undefined) {
+      await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ chat_id: chatId, text: reply }),
+      }).catch(() => null);
     }
 
-    return new Response('uptime-incident-sentinel worker active', {
-      status: 200,
-    });
+    return Response.json({ ok: true, task: 'WRK-04', reply });
   },
 
   async scheduled(): Promise<void> {
